@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Host Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eff6e9',
+              500: '#75A432',
+              600: '#659028'
+            },
+            nofence: {
+              dark: '#0F4030',
+              darker: '#0C3729'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 48px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #f9f9f8;
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div x-data="buttonPreview()" class="flex flex-col items-center gap-8">
+    <!-- Live component render -->
+    <button
+      :disabled="props.disabled"
+      :class="computedClasses"
+      x-text="props.label || 'Button'"
+    ></button>
+
+    <!-- All variants side by side for reference -->
+    <div class="flex items-center gap-4 pt-8 border-t border-gray-200">
+      <template x-for="v in ['primary', 'outline', 'ghost']" :key="v">
+        <button
+          :class="variantClasses(v)"
+          x-text="props.label || 'Button'"
+          :disabled="props.disabled"
+          class="opacity-50 hover:opacity-100 transition-opacity"
+          :style="v === props.variant ? 'opacity: 1' : ''"
+        ></button>
+      </template>
+    </div>
+  </div>
+
+  <script>
+    function buttonPreview() {
+      return {
+        props: {
+          variant: 'primary',
+          label: 'Button',
+          disabled: false
+        },
+
+        get computedClasses() {
+          return this.variantClasses(this.props.variant);
+        },
+
+        variantClasses(variant) {
+          const base = 'inline-flex items-center justify-center gap-2 font-semibold text-base rounded-lg transition-colors cursor-pointer font-body disabled:opacity-50 disabled:cursor-not-allowed';
+          const variants = {
+            primary: 'px-[18px] py-3 bg-brand-500 text-white border-2 border-white/[0.12] hover:bg-brand-600',
+            outline: 'px-4 py-2 bg-transparent text-brand-500 border-2 border-brand-500 hover:bg-brand-50',
+            ghost: 'px-4 py-2 bg-transparent text-gray-500 border-2 border-transparent hover:text-brand-500'
+          };
+          return `${base} ${variants[variant] || variants.primary}`;
+        },
+
+        init() {
+          window.addEventListener('message', (e) => {
+            if (e.data && e.data.type === 'UPDATE_PROPS') {
+              Object.keys(e.data.props).forEach(key => {
+                if (key in this.props) {
+                  this.props[key] = e.data.props[key];
+                }
+              });
+            }
+          });
+        }
+      };
+    }
+  </script>
+</body>
+</html>

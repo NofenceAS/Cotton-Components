@@ -1,0 +1,47 @@
+{
+  "name": "Button",
+  "slug": "button",
+  "category": "Actions",
+  "icon": "mouse-pointer-click",
+  "status": "ready",
+  "description": "Versatile button component that renders as <a> or <button> depending on whether an href is provided. Supports primary, outline, and ghost variants.",
+  "figmaLink": "",
+  "cottonTag": "c-buttons.button",
+  "codeExample": "<c-buttons.button variant=\"primary\">Get started</c-buttons.button>\n\n<!-- As a link -->\n<c-buttons.button variant=\"outline\" href=\"/signup\">Sign up</c-buttons.button>\n\n<!-- Ghost variant -->\n<c-buttons.button variant=\"ghost\">Cancel</c-buttons.button>",
+  "props": [
+    {
+      "name": "variant",
+      "type": "select",
+      "options": ["primary", "outline", "ghost"],
+      "default": "primary",
+      "description": "Visual style of the button"
+    },
+    {
+      "name": "label",
+      "type": "text",
+      "default": "Button",
+      "description": "Button text content"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disables the button interaction"
+    }
+  ],
+  "tokens": {
+    "colors": [
+      { "name": "Brand 500", "value": "#75A432", "usage": "Primary button fill" },
+      { "name": "Brand 600", "value": "#659028", "usage": "Primary hover state" },
+      { "name": "Brand 50", "value": "#eff6e9", "usage": "Ghost/outline hover background" },
+      { "name": "White", "value": "#ffffff", "usage": "Primary button text" },
+      { "name": "Gray 500", "value": "#6b7280", "usage": "Ghost variant text" }
+    ],
+    "spacing": [
+      { "name": "Primary padding", "value": "12px 18px (py-3 px-[18px])" },
+      { "name": "Outline/Ghost padding", "value": "8px 16px (py-2 px-4)" },
+      { "name": "Border radius", "value": "8px (rounded-lg)" },
+      { "name": "Gap (icon + text)", "value": "8px (gap-2)" }
+    ]
+  }
+}
